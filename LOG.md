@@ -35,10 +35,10 @@ Phần này Nam đã ghi trong lúc hỏi đáp với agent (bản minh họa do
 
 ## 3. Duyệt spec
 
-- Tên tệp spec: ...
-- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): ...
-- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): ...
-- `node check.mjs spec <tệp spec>` sau khi sửa: ...
+- Tên tệp spec: docs/specs/task-search-filter.md
+- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): Kết quả: 6/7 mục đạt. (chưa đạt ở tiêu chí 7 do chưa ghi kết quả cụ thể; mới có 6/7 loại trường hợp biên, thiếu khoảng trắng thừa)
+- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): Nhờ agent sửa trực tiếp `docs/specs/task-search-filter.md`: (1) ghi rõ kết quả cụ thể tiêu chí lọc `assignee_id=3` là việc #1, #5; (2) bổ sung tiêu chí và quy tắc bỏ khoảng trắng thừa ở đầu, cuối và giữa hai chữ cho ô tìm `q` (đủ 7/7 loại trường hợp biên theo lời Hà); (3) sửa quy tắc và kết quả lọc theo hạn (`due_from`, `due_to`) bỏ qua việc chưa đặt hạn (`due_date` là `null` - việc #4) theo lời chị Linh (còn #2, #3, #5 với khoảng `2026-12-10..2026-12-14`, #1, #2, #3, #5, #6 với `due_to=2026-12-31`, #3, #6 với `due_from=2026-12-14`); (4) sửa tham số lạ (`?assignee=3`) trả HTTP 400 `INVALID_QUERY` theo lời Hà thay vì bỏ qua; (5) sửa đúng nguồn gán nhãn ("đổi đ thành d" và không thêm endpoint mới là đề xuất của agent Nam đồng ý, bỏ việc chưa đặt hạn là lời chị Linh, báo lỗi 400 tham số lạ là lời Hà) và cập nhật trạng thái spec thành đã duyệt.
+- `node check.mjs spec <tệp spec>` sau khi sửa: Kết quả: 7/7 mục đạt. (đủ 7/7 loại trường hợp biên)
 
 ## 4. Lập plan
 
